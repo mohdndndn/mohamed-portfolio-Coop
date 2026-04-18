@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-background: #F8F8F7;
+  --color-primary-text: #1A1A1A;
+  --color-secondary-text: #666666;
+  --color-border: rgba(0, 0, 0, 0.08);
+  --color-accent: #3B82F6;
+  --color-card-bg: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-primary-text font-sans antialiased;
+    background-image: 
+      radial-gradient(circle at 2px 2px, rgba(0,0,0,0.03) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-header {
+    @apply sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border;
+  }
+  .technical-card {
+    @apply bg-card-bg border border-border rounded-xl overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-[0_10px_30px_rgba(0,0,0,0.05)];
+  }
+  .accent-button {
+    @apply px-6 py-3 bg-accent text-white font-medium rounded-full transition-all duration-300 hover:bg-accent/90 hover:scale-105 active:scale-95;
+  }
+  .outline-button {
+    @apply px-6 py-3 border border-border text-primary-text font-medium rounded-full transition-all duration-300 hover:border-accent hover:text-accent;
+  }
+}
